@@ -1,0 +1,111 @@
+/* Design 2 · Newspaper masthead */
+header{border:0}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;min-height:122px;border-bottom:1px solid var(--forest)}
+.brand{display:flex;align-items:center;gap:16px}
+.brand .crest{cursor:zoom-in}
+.brand .crest img{width:clamp(155px,12.5vw,192px);height:auto}
+.brand dialog{background:var(--paper);border:0;border-radius:14px;color:var(--ink);padding:55px 26px 32px;max-width:94vw}
+.brand dialog::backdrop{background:#031c16be}
+.brand dialog img{display:block;width:min(394px,78vw);height:auto}
+.brand dialog button{position:absolute;right:8px;top:8px;width:38px;height:38px}
+.dateline{display:grid;gap:4px;font-size:14px}
+.dateline strong{font-weight:750;color:var(--wine);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.brand span{font:800 78px/.95 var(--display);letter-spacing:-.085em}
+.brand small{border-left:1px solid #97a89e;margin-left:5px;padding-left:16px;font:700 16px/1.06 var(--sans);letter-spacing:-.03em}
+.tools{justify-self:end}
+.saved{font-size:14px;padding:10px 18px}
+nav{max-width:780px;height:52px;margin:auto;justify-content:space-between;font-size:16px}
+nav a{padding:0 8px;height:100%}
+nav [aria-current]:after{bottom:0}
+header:after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(90%,1610px);height:1px;background:var(--line);z-index:-1}
+
+/* Front page */
+.front-page{margin-top:32px;display:grid;grid-template-columns:1.62fr 1fr;gap:1.9%}
+.lead{min-width:0;position:relative;isolation:isolate;overflow:hidden;border-radius:6px;background:#10281e;color:white;--inset:5%}
+.lead .art,.lead:after{position:absolute;inset:0;z-index:-1;aspect-ratio:auto}
+.lead:after{content:'';background:linear-gradient(0deg,#071610ed 0%,#05160cb3 26%,transparent 67%)}
+.kicker{position:absolute;top:6%;left:var(--inset);padding:9px 14px;letter-spacing:.12em;text-transform:uppercase;font:700 12px var(--sans);background:var(--wine);border-radius:2px}
+.lead [data-id]{position:absolute;top:6%;right:var(--inset);z-index:2;width:42px;height:42px}
+.lead-text{position:absolute;bottom:14%;left:var(--inset);right:var(--inset)}
+.lead-text small{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.15em;color:#ffdf9c}
+.lead h1{color:#fffef3;font-size:clamp(36px,4.15vw,76px);line-height:1.02;margin:12px 0 0;letter-spacing:-.056em}
+.lead h1 a{display:inline;color:inherit}
+.lead h1 svg{height:.74em;width:.74em;margin-left:.28em;stroke-width:2}
+.lead h1 a:after{content:'';position:absolute;inset:-650px -6% -180px}
+.lead-controls{display:flex;position:absolute;bottom:3%;left:var(--inset);gap:8px}
+.lead-controls button{height:40px;width:42px}
+.lead-controls button:after{content:'';width:100%;height:3px;background:#fff6}
+.lead-controls [aria-pressed=true]:after,.lead-controls button:hover:after{background:white}
+.book-panel{display:flex;flex-direction:column;justify-content:center;background:#e1eada;border-radius:6px;padding:6% 6% 4%;gap:clamp(28px,2.7vw,50px);overflow:hidden}
+.book-title{font:750 clamp(25px,2.15vw,40px)/1.08 var(--display);letter-spacing:-.05em;color:var(--forest);justify-content:space-between}
+.book-title svg{width:.8em;height:.8em}
+.spotlight{width:100%;margin:auto}
+.pager{margin-top:12%}
+.front-page+.heading{margin-top:clamp(44px,4vw,80px)}
+.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:5%}
+.picks article{position:relative;display:grid;grid-template-columns:40% 55%;gap:5%;align-items:center}
+.picks article+article:before{position:absolute;left:-5%;content:'';width:1px;height:100%;background:var(--line)}
+.picks [data-id]{position:absolute;left:10px;top:10px}
+.picks h3{font-size:clamp(22px,2vw,36px)}
+.bulletin{display:flex;margin-top:clamp(48px,6vw,90px);gap:30px;padding:32px 4%;background:var(--wine);color:var(--paper)}
+.bulletin b{font:800 clamp(28px,3vw,52px) var(--display);letter-spacing:-.05em}
+.bulletin span{border-left:1px solid #fff6;padding-left:30px;font-size:clamp(16px,1.4vw,22px)}
+.bulletin svg{margin-left:auto;font-size:25px}
+.bulletin:hover{background:var(--forest);color:white}
+.society{margin-top:0}
+@media(max-width:1100px){
+  #menu{display:none}
+  .bar{min-height:100px}
+  .brand .crest img{width:134px}
+  .brand span{font-size:58px}
+  .brand small{font-size:13px}
+  .dateline{font-size:12px}
+  nav{display:flex;position:static;box-shadow:none;width:76%;padding:0}
+  .front-page{grid-template-columns:1.45fr 1fr}
+  .book-panel{padding:7% 5% 5%}
+  .lead-controls button{width:32px}
+  .pager{gap:8px}
+  .pager a{font-size:13px;min-width:160px}
+}
+@media(max-width:760px){
+  .bar{display:flex;min-height:78px}
+  .brand{gap:10px}
+  .brand .crest img{width:clamp(92px,29vw,120px)}
+  .dateline,.brand small{display:none}
+  .brand span{font-size:43px}
+  #menu{display:flex}
+  .saved{padding:2px;font-size:17px}
+  .tools{gap:9px}
+  nav{display:none;height:auto;position:absolute;width:100%;top:100%;padding:15px 0 23px;box-shadow:0 14px 19px #14261818}
+  nav a{padding:10px 0}
+  .front-page,.picks{display:block}
+  .front-page{margin-top:20px}
+  .lead{aspect-ratio:1.1}
+  .lead-text{bottom:17%}
+  .lead h1{font-size:clamp(26px,7.6vw,49px);margin-top:6px}
+  .kicker,.lead-text small{font-size:10px}
+  .lead [data-id]{width:34px;height:34px}
+  .book-panel{margin-top:20px;padding:24px 6%;gap:25px}
+  .spotlight{max-width:390px}
+  .pager{margin-top:10%}
+  .picks article+article{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+  .picks article+article:before{display:none}
+  .picks h3{font-size:clamp(18px,4.7vw,26px)}
+  .picks .art{aspect-ratio:1}
+  .picks [data-id]{top:auto;left:5px;bottom:6px;width:30px;height:30px}
+  .bulletin{display:grid;grid-template-columns:1fr auto;padding:24px;gap:6px}
+  .bulletin span{border:none;padding:0}
+  .bulletin svg{grid-area:1/2/3/3}
+}
+@media(max-width:365px){
+  .brand span{font-size:32px}
+  .tools{gap:6px}
+  .brand{gap:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .lead .art{animation:ink .38s ease-out}
+  @keyframes ink{from{opacity:.6;transform:scale(1.03)}}
+}
+
+.index .row small{margin-bottom:7px}
+.picks h3{overflow-wrap:anywhere}
