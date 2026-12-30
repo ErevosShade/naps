@@ -1,6 +1,25 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { matchFile } from '../scripts/linktree-match.js'
+import { downloadAddress, isPDF } from '../scripts/documents.js'
+
+test('recognizes full titles and unambiguous subtitle variants', () => {
+  const title = 'INDIA 2050 : THE BIHAR CHAPTER'
+  const url = 'https://drive.google.com/file/d/test/view'
+  const variants = [{title: title + '.pdf', url}]
+  assert.equal(matchFile('India 2050', variants), url)
+  assert.equal(matchFile('India 2050: The Bihar Chapter', variants), url)
+  assert.equal(matchFile('India 2050: The Bihar Chapter', [{title:'India 2050', url}]), url)
+  assert.equal(matchFile('India 2050: The Delhi Chapter', variants), null)
+  assert.equal(matchFile('India 2050', [...variants, {title:'India 2050: A second chapter',url:url+'2'}]), null)
+})
+
+test('Drive and Docs downloads reject unsupported sources and sign-in pages', () => {
+  assert.equal(downloadAddress('https://docs.google.com/document/d/abc/edit'), 'https://docs.google.com/document/d/abc/export?format=pdf')
+  assert.equal(downloadAddress('https://drive.google.com/file/d/abc/view'), 'https://drive.google.com/uc?export=download&id=abc')
+  assert.throws(() => downloadAddress('https://example.org/document/d/abc/edit'))
+  assert.equal(isPDF(Buffer.from('<html>Sign in</html>')), false)
+})
 
 test('Linktree PDF and Docs titles match exactly despite suffixes and repeated markup', () => {
   const pdf = {title: 'RESIGNATION.pdf - Google Drive', url: 'https://drive.google.com/file/d/test/view'}

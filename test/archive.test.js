@@ -16,7 +16,7 @@ test('editorial destinations are article URLs on approved sources', () => {
     assert.notEqual(url.pathname, '/')
   }
   const features = items.filter(item => item.topic)
-  assert.equal(features.length, 3)
+  assert.deepEqual(features.map(item => item.id), [6, 19, 21])
   for (const item of features) assert.equal(new URL(item.url).hostname, 'drive.google.com')
 })
 
