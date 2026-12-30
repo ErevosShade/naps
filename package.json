@@ -10,8 +10,8 @@
     "dev": "node scripts/dev.js",
     "links": "node scripts/linktree.js",
     "teams": "node scripts/import-teams.js",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "build": "tsc -p client --noEmit && vite build client --base ./",
+    "preview": "vite preview client",
     "test": "node --test"
   },
   "dependencies": {
