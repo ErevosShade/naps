@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { publications } from '../client/data.ts'
 import { matchFile } from './linktree-match.js'
+import { downloadDocuments } from './documents.js'
 
 const source = 'https://linktr.ee/naps.bitmesra'
 const unresolved = publications.filter(p => p.type === 'Editorial' && !p.url)
@@ -39,11 +40,13 @@ async function readDirectory() {
   }
 }
 
+const file = 'client/editorial-links.json'
+const replacements = JSON.parse(await readFile(file, 'utf8'))
 if (unresolved.length) {
-  const links = await readDirectory()
-  if (!links.length) throw new Error('No links found on the Linktree page')
-  const file = 'client/editorial-links.json'
-  const replacements = JSON.parse(await readFile(file, 'utf8'))
+  const links = await readDirectory().catch(error => {
+    console.warn('Could not read Linktree:', error.message)
+    return []
+  })
   let added = 0
   for (const item of unresolved) {
     const url = matchFile(item.title, links)
@@ -52,5 +55,11 @@ if (unresolved.length) {
     added++
   }
   if (added) await writeFile(file, JSON.stringify(replacements, null, 2) + '\n')
-  console.log('Added ' + added + ' exact editorial matches from Linktree.')
+  console.log('Added ' + added + ' editorial matches from Linktree.')
+}
+try {
+  await downloadDocuments(replacements)
+} catch (error) {
+  console.warn('Documents still missing:', error.message)
+  if (process.argv[1]?.endsWith('linktree.js')) process.exitCode = 1
 }

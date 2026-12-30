@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'vite'
 
-const server = await createServer()
+const server = await createServer({ root: 'client' })
 await server.listen()
 server.printUrls()
 if (process.env.NAPS_SKIP_IMPORT !== '1') {

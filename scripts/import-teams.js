@@ -23,7 +23,7 @@ try {
     throw new Error('Unexpected Teams page response: ' + response.status())
   }
   await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {})
-  const dir = 'public/team'
+  const dir = 'client/public/team'
   const photos = []
   const seen = new Set()
   const images = page.locator('img:visible')
@@ -58,7 +58,7 @@ try {
     await mkdir(dir, {recursive: true})
     const file = 'photo-' + (photos.length + 1) + '.png'
     await image.screenshot({path: dir + '/' + file, animations: 'disabled', timeout: 6000})
-    photos.push({image: '/team/' + file, name: info.name, details: info.details, group: info.group})
+    photos.push({image: './team/' + file, name: info.name, details: info.details, group: info.group})
   }
   if (!photos.length) throw new Error('No public team photos were found. The existing directory was kept.')
   await writeFile('client/teams.json', JSON.stringify(photos, null, 2) + '\n')

@@ -8,14 +8,28 @@ function key(text) {
     .replace(/[^\p{L}\p{N}\p{M}]/gu, '')
 }
 
+// Only shorten titles at a subtitle boundary. Keep years and whole words
+// in the main title, so “Budget 2022” cannot match “Budget 2025”.
+function titleKeys(text) {
+  const main = text.split(/[:：]|\s+[–—-]\s+/, 1)[0]
+  const keys = [key(text)]
+  if (key(main).length >= 8 && /\s/.test(main.trim())) keys.push(key(main))
+  return keys
+}
+
 export function matchFile(title, links) {
   const matches = new Set()
+  const variants = new Set()
+  const [full, short] = titleKeys(title)
   for (const link of links) {
-    if (!link.title || key(link.title) !== key(title) || !URL.canParse(link.url)) continue
+    if (!link.title || !URL.canParse(link.url)) continue
     const url = new URL(link.url)
     if (url.protocol !== 'https:' || !allowed.has(url.hostname) || url.pathname === '/') continue
     if (url.hostname.endsWith('.google.com') && !/^\/(file\/d\/|document\/d\/|open\?id=)/.test(url.pathname + url.search)) continue
-    matches.add(link.url)
+    const [listed, prefix] = titleKeys(link.title)
+    if (listed === full) matches.add(link.url)
+    else if (listed === short || prefix === full) variants.add(link.url)
   }
-  return matches.size === 1 ? [...matches][0] : null
+  const candidates = matches.size ? matches : variants
+  return candidates.size === 1 ? [...candidates][0] : null
 }
