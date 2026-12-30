@@ -1,4 +1,5 @@
 import replacements from './editorial-links.json' with { type: 'json' }
+import filenames from './document-files.json' with { type: 'json' }
 
 export interface Publication {
   id: number
@@ -679,7 +680,13 @@ const archive: Publication[] = [
 ]
 
 const verified: Record<string, string> = replacements
+const files: Record<string, string> = filenames
+const pdfs = import.meta.env?.MODE
+  ? import.meta.glob<string>('./docs/*.pdf', { eager: true, query: '?url&no-inline', import: 'default' })
+  : {}
 export const publications = archive.map(item => {
+  const pdf = pdfs['./docs/' + files[item.id]]
+  if (pdf) return { ...item, url: pdf }
   const url = verified[item.id]
   return !item.url && item.type === 'Editorial' && url ? { ...item, url } : item
 })

@@ -40,7 +40,7 @@ function FrontPage() {
         <Save item={lead}/>
         <div className="lead-text" aria-live="polite">
           <small>{lead.topic} {'\u00b7'} {sourceLabel(lead.url)}</small>
-          <h1><External url={lead.url}>{lead.title}</External></h1>
+          <h1>{lead.url ? <External url={lead.url}>{lead.title}</External> : lead.title}</h1>
         </div>
         <div className="lead-controls">
           {features.map((item, i) =>
@@ -86,7 +86,7 @@ export function Home() {
           <a href="#teams">Meet the team <Icon name="arrow"/></a>
         </div>
       </div>
-      <img alt="News and Publication Society, BIT Mesra" src="/naps-logo.svg"/>
+      <img alt="News and Publication Society, BIT Mesra" src="./naps-logo.svg"/>
     </section>
   </>
 }

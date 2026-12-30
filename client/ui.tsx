@@ -19,7 +19,7 @@ export function Brand() {
   return <div className="brand">
     <button className="crest" onClick={() => dialog.current?.showModal()}
       title="Enlarge NAPS crest" aria-label="Enlarge NAPS crest" aria-haspopup="dialog">
-      <img src="/naps-logo.svg" alt=""/>
+      <img src="./naps-logo.svg" alt=""/>
     </button>
     <a href="#home" aria-label="NAPS home">
       <span>NAPS</span>
@@ -28,7 +28,7 @@ export function Brand() {
     <dialog ref={dialog} aria-label="News and Publication Society crest"
       onClick={event => { if (event.target === dialog.current) dialog.current.close() }}>
       <button aria-label="Close crest" onClick={() => dialog.current?.close()}><Icon name="close"/></button>
-      <img src="/naps-logo.svg" alt="BIT Mesra, Ranchi. News and Publication Society"/>
+      <img src="./naps-logo.svg" alt="BIT Mesra, Ranchi. News and Publication Society"/>
     </dialog>
   </div>
 }
@@ -55,6 +55,7 @@ export function PublicationTitle({item}: {item: Publication}) {
 
 export function sourceLabel(url: string) {
   if (!url) return 'Link unavailable'
+  if (/\.pdf($|\?)/i.test(url) || url.startsWith('/')) return 'PDF'
   const host = new URL(url).hostname
   if (host === 'drive.google.com') return 'Google Drive'
   if (host === 'docs.google.com') return 'Google Docs'

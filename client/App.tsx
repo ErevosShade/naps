@@ -98,7 +98,7 @@ export function App() {
     </main>
     <footer>
       <div className="wrap">
-        <a href="#home"><img src="/naps-logo.svg" alt=""/>News and Publication Society<br/>BIT Mesra</a>
+        <a href="#home"><img src="./naps-logo.svg" alt=""/>News and Publication Society<br/>BIT Mesra</a>
         <div id="social">
           <External url="https://instagram.com/naps_bitmesra">Instagram</External>
           <External url="https://www.linkedin.com/company/naps-bit/">LinkedIn</External>
