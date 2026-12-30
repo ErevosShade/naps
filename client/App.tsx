@@ -4,6 +4,7 @@ import { Home } from './Home'
 import { About } from './About'
 import { Epistle, Teams } from './Society'
 import { ArchivePage } from './ArchivePage'
+import { Editorials } from './Editorials'
 import { Bookmarks, Brand, External, Icon, linktree } from './ui'
 
 function route() {
@@ -91,6 +92,7 @@ export function App() {
     </header>
     <main className="wrap">
       {page === 'home' ? <Home/>
+        : page === 'editorials' ? <Editorials/>
         : page === 'about' ? <About/>
         : page === 'teams' ? <Teams/>
         : page === 'epistle' ? <Epistle/>

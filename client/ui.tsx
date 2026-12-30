@@ -2,6 +2,8 @@ import { createContext, useContext, useRef, type ReactNode } from 'react'
 import type { Publication } from './data'
 
 const paths = {
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
   arrow:'M3 12h18m-7-7 7 7-7 7',
   out:'M5 19 19 5M6 5h13v13',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',

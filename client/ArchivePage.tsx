@@ -7,8 +7,7 @@ export function ArchivePage({page, year}: {page: Page, year: string}) {
   const { saved } = useContext(Bookmarks)
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
-  const options = page === 'editorials' ? ['English','Hindi']
-    : page === 'editions' ? ['Summer','Winter'] : ['Editorial','Summer','Winter']
+  const options = page === 'editions' ? ['Summer','Winter'] : ['Editorial','Summer','Winter']
   const list = findPublications(page, filter, query, saved, year)
   return <section className="inside">
     <small>NAPS archive</small>
@@ -47,6 +46,6 @@ export function ArchivePage({page, year}: {page: Page, year: string}) {
     {!list.length && <p>{page === 'saved' && !saved.size
       ? <>Use the bookmark icon to save a publication. <a href="#editorials">Explore editorials</a></>
       : 'No matches. Try another search or filter.'}</p>}
-    {page !== 'editorials' && <p><External url={linktree}>NAPS on Linktree</External></p>}
+    <p><External url={linktree}>NAPS on Linktree</External></p>
   </section>
 }
