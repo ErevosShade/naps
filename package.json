@@ -1,0 +1,28 @@
+{
+  "name": "naps-bit-mesra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "links": "node scripts/linktree.js",
+    "teams": "node scripts/import-teams.js",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "^1.62.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
