@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { matchFile } from '../scripts/linktree-match.js'
-import { downloadAddress, isPDF } from '../scripts/documents.js'
+import { matchFile } from '../client/scripts/linktree-match.js'
+import { downloadAddress, isPDF } from '../client/scripts/documents.js'
 
 test('recognizes full titles and unambiguous subtitle variants', () => {
   const title = 'INDIA 2050 : THE BIHAR CHAPTER'

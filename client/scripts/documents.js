@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import filenames from '../client/document-files.json' with { type: 'json' }
+import filenames from '../document-files.json' with { type: 'json' }
 
 export function downloadAddress(source) {
   const url = new URL(source)
@@ -26,28 +26,29 @@ export function isPDF(bytes) {
 }
 
 export async function downloadDocuments(links) {
-  await mkdir('client/docs', { recursive: true })
+  const directory = new URL('../docs/', import.meta.url)
+  await mkdir(directory, { recursive: true })
   const failures = []
-  for (const [id, name] of Object.entries(filenames)) {
-    const path = 'client/docs/' + name
+  await Promise.all(Object.entries(filenames).map(async ([id, name]) => {
+    const path = new URL(name, directory)
     try {
       const existing = await readFile(path).catch(error => {
         if (error.code !== 'ENOENT') throw error
       })
       if (existing) {
         if (!isPDF(existing)) throw new Error('Existing file is not a PDF')
-        continue
+        return
       }
       if (!links[id]) throw new Error('No verified source URL')
-      const response = await fetch(downloadAddress(links[id]), {signal: AbortSignal.timeout(30000)})
+      const response = await fetch(downloadAddress(links[id]), {signal: AbortSignal.timeout(15000)})
       if (!response.ok) throw new Error('HTTP ' + response.status)
       const bytes = Buffer.from(await response.arrayBuffer())
       if (!isPDF(bytes)) throw new Error('Source did not return a PDF')
       await writeFile(path, bytes, { flag: 'wx' })
-      console.log('Saved ' + path)
+      console.log('Saved docs/' + name)
     } catch (error) {
       failures.push(name + ': ' + error.message)
     }
-  }
+  }))
   if (failures.length) throw new Error(failures.join('; '))
 }

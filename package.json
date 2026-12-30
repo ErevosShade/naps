@@ -7,6 +7,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "prebuild": "node client/scripts/sync-documents.js",
     "dev": "node scripts/dev.js",
     "links": "node scripts/linktree.js",
     "teams": "node scripts/import-teams.js",

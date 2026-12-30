@@ -1,8 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { publications } from '../client/data.ts'
-import { matchFile } from './linktree-match.js'
-import { downloadDocuments } from './documents.js'
+import { matchFile } from '../client/scripts/linktree-match.js'
+import { downloadDocuments } from '../client/scripts/documents.js'
 
 const source = 'https://linktr.ee/naps.bitmesra'
 const unresolved = publications.filter(p => p.type === 'Editorial' && !p.url)

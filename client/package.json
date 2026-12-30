@@ -7,6 +7,9 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "predev": "node scripts/sync-documents.js",
+    "prebuild": "node scripts/sync-documents.js",
+    "links": "node scripts/sync-documents.js",
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base ./",
     "preview": "vite preview"
